@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الحوسبة الطرفية والمدن الذكية — نسخة محلية (شكل مختلف)</title>
+  <style>
+    :root {
+      --bg: #071210;
+      --surface: #0e1f1b;
+      --surface-2: #142b25;
+      --emerald: #10b981;
+      --gold: #f5b942;
+      --text: #ecfdf5;
+      --muted: #94a3b8;
+      --line: rgba(16, 185, 129, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, #071210 0%, #0b1916 55%, #07100e 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 14px 48px;
+      line-height: 1.85;
+    }
+
+    .shell {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .banner {
+      background: linear-gradient(120deg, #102a24 0%, #17382f 100%);
+      padding: 24px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chip {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.38rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .progress-wrap {
+      background: #071310;
+      padding: 12px 22px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #a7f3d0;
+    }
+
+    .track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 5%;
+      background: linear-gradient(90deg, var(--emerald), var(--gold));
+      transition: width 0.25s ease;
+    }
+
+    .body-area {
+      padding: 22px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .f-btn {
+      background: var(--surface-2);
+      color: #cbd5e1;
+      border: 1px solid var(--line);
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: bold;
+    }
+
+    .f-btn.active {
+      background: var(--emerald);
+      color: #04130f;
+      border-color: var(--emerald);
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .row-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(7, 18, 16, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-right: 4px solid var(--emerald);
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+
+    .num-circle {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(245, 185, 66, 0.16);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+
+    .content-box .cat-label {
+      font-size: 0.76rem;
+      color: #6ee7b7;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .content-box p {
+      font-size: 0.93rem;
+      color: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="banner">
+      <div class="chip">النسخة الثانية • تشغيل محلي بدون استضافة (20 معلومة)</div>
+      <h1>الحوسبة الطرفية والمدن الذكية: نحو كفاءة أعلى في استهلاك الطاقة</h1>
+      <p class="sub">عرض تسلسلي خفيف ومستقل يعمل أوفلاين مباشرة على الجهاز بتصميم مختلف عن النسخة الكاملة.</p>
+    </div>
+
+    <div class="progress-wrap">
+      <span id="countLabel">المعروض: 20 / 20 معلومة</span>
+      <div class="track"><div class="fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="body-area">
+      <div class="filters" id="filters">
+        <button class="f-btn active" data-cat="all">الكل (20)</button>
+        <button class="f-btn" data-cat="edge">الحوسبة الطرفية (7)</button>
+        <button class="f-btn" data-cat="smart">المدن الذكية (7)</button>
+        <button class="f-btn" data-cat="power">كفاءة الطاقة (6)</button>
+      </div>
+
+      <div class="timeline-list" id="timelineList"></div>
+    </div>
+  </div>
+
+  <script>
+    const items = [
+      { n: 1, cat: "edge", label: "الحوسبة الطرفية", text: "الحوسبة الطرفية تعني معالجة البيانات بالقرب من مصدر توليدها بدلاً من إرسالها بالكامل لمراكز بيانات بعيدة." },
+      { n: 2, cat: "edge", label: "الحوسبة الطرفية", text: "تقلل المعالجة المحلية من زمن التأخير (Latency) لأن الإشارة لا تقطع مسافات طويلة ذهاباً وإياباً إلى السحابة." },
+      { n: 3, cat: "edge", label: "الحوسبة الطرفية", text: "تعمل الحوسبة الطرفية مكملة للحوسبة السحابية؛ فالاستجابة الفورية تتم عند الطرف والتحليلات العميقة في السحابة." },
+      { n: 4, cat: "edge", label: "الحوسبة الطرفية", text: "تصفية البيانات عند الحافة ترسل الملخصات والأحداث المهمة فقط مما يخفف الضغط على الشبكات." },
+      { n: 5, cat: "edge", label: "الحوسبة الطرفية", text: "تستمر الخدمات الحيوية في العمل محلياً حتى لو حدث بطء أو انقطاع مؤقت في الاتصال المركزي." },
+      { n: 6, cat: "edge", label: "الحوسبة الطرفية", text: "الذكاء الاصطناعي الطرفي (Edge AI) يشغّل نماذج خفيفة ومضغوطة مباشرة على الأجهزة القريبة من المستشعرات." },
+      { n: 7, cat: "edge", label: "الحوسبة الطرفية", text: "توزيع المعالجة على عقد طرفية متعددة يقلل من احتمالية توقف النظام بالكامل عند تعطل نقطة واحدة." },
+
+      { n: 8, cat: "smart", label: "المدن الذكية", text: "المدينة الذكية توظف المستشعرات والبيانات الرقمية لتحسين إدارة الخدمات وجودة الحياة وسرعة الاستجابة." },
+      { n: 9, cat: "smart", label: "المدن الذكية", text: "تعتمد المدن الذكية على إنترنت الأشياء (IoT) لجمع قراءات مستمرة من الشوارع والمرافق والمباني." },
+      { n: 10, cat: "smart", label: "المدن الذكية", text: "في المرور الذكي، رصد الكثافات محلياً عند التقاطع يسرّع تعديل الإشارات وتقليل الازدحام." },
+      { n: 11, cat: "smart", label: "المدن الذكية", text: "تضبط أعمدة الإنارة الذكية شدة إضاءتها تلقائياً حسب حركة المارة والمركبات والظروف الجوية." },
+      { n: 12, cat: "smart", label: "المدن الذكية", text: "تساعد العدادات الذكية في شبكات الكهرباء والمياه على تتبع الأحمال واكتشاف الأعطال والتسريبات مبكراً." },
+      { n: 13, cat: "smart", label: "المدن الذكية", text: "تنظم المباني الذكية التكييف والإضاءة بناءً على الإشغال الفعلي ودرجة الحرارة لتقليل الفاقد." },
+      { n: 14, cat: "smart", label: "المدن الذكية", text: "تساعد الصيانة التنبؤية في اكتشاف الأعطال المحتملة للمرافق والمعدات قبل توقفها المفاجئ." },
+
+      { n: 15, cat: "power", label: "كفاءة الطاقة", text: "تقليل إرسال البيانات الخام الضخمة إلى السحابة يوفر طاقة كبيرة في معدات الشبكات والخوادم المركزية." },
+      { n: 16, cat: "power", label: "كفاءة الطاقة", text: "تعتمد الأجهزة الطرفية على معالجات منخفضة الاستهلاك مصممة للعمل المستمر بكفاءة عالية." },
+      { n: 17, cat: "power", label: "كفاءة الطاقة", text: "خفض الإضاءة والتكييف في أوقات الفراغ يقلل استهلاك الكهرباء في المدن والمباني بشكل ملموس." },
+      { n: 18, cat: "power", label: "كفاءة الطاقة", text: "تحسين انسيابية المرور وتقليل التوقف المتكرر للمركبات يخفض استهلاك الوقود والانبعاثات." },
+      { n: 19, cat: "power", label: "كفاءة الطاقة", text: "وضع المستشعرات في وضع السكون عند عدم الحاجة يطيل عمرها التشغيلي ويوفر الطاقة." },
+      { n: 20, cat: "power", label: "كفاءة الطاقة", text: "الخلاصة: الحوسبة الطرفية تجعل المدن الذكية أسرع استجابة وأكثر استدامة عبر تقريب المعالجة وتقليل هدر الطاقة." }
+    ];
+
+    const listEl = document.getElementById("timelineList");
+    const btns = document.querySelectorAll(".f-btn");
+    const countLabel = document.getElementById("countLabel");
+    const progressFill = document.getElementById("progressFill");
+
+    function render(cat = "all") {
+      const filtered = cat === "all" ? items : items.filter(x => x.cat === cat);
+      countLabel.textContent = `المعروض: ${filtered.length} / 20 معلومة`;
+      progressFill.style.width = `${(filtered.length / items.length) * 100}%`;
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="row-item">
+          <div class="num-circle">${item.n}</div>
+          <div class="content-box">
+            <span class="cat-label">${item.label}</span>
+            <p>${item.text}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    btns.forEach(b => {
+      b.addEventListener("click", () => {
+        btns.forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        render(b.dataset.cat);
+      });
+    });
+
+    render("all");
+  </script>
+</body>
+</html>
